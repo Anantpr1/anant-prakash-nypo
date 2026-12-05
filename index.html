@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Lost something? Found something? Reconnect belongings with their owners through your community.">
+  <title>Lost &amp; Found — Reconnect What Matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- NAME MODAL -->
+  <div id="nameModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-card welcome-card">
+      <div class="brand-mark">L<span>+</span>F</div>
+      <p class="eyebrow">WELCOME TO YOUR COMMUNITY</p>
+      <h1 id="welcomeTitle">Let's get you started.</h1>
+      <p class="modal-description">What should we call you?</p>
+      <label class="sr-only" for="username">Your name</label>
+      <input id="username" maxlength="40" placeholder="Enter your name" autocomplete="name">
+      <button id="continueBtn" class="primary-btn full-btn" type="button">
+        Get started <span aria-hidden="true">→</span>
+      </button>
+      <button id="cancelName" class="cancel-btn" type="button" hidden>Cancel</button>
+      <small class="fine-print">Your name helps others recognise you.</small>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">L<span>+</span>F</span>
+      <span>lost<span class="brand-accent">&amp;</span>found<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="header-right">
+      <button id="changeName" class="user-pill" type="button" title="Change your name">
+        <span class="online-dot" aria-hidden="true"></span>
+        <span id="userDisplay">Guest</span>
+      </button>
+      <button class="inbox-btn" id="inboxBtn" type="button">
+        <span aria-hidden="true">✉</span> Messages
+        <span class="badge" id="unreadBadge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-label">
+          <span class="online-dot" aria-hidden="true"></span>
+          YOUR COMMUNITY, CONNECTED
+        </div>
+
+        <h1>
+          Lost something?<br>
+          <span>Let's bring it back.</span>
+        </h1>
+
+        <p class="hero-description">
+          Good things shouldn't stay lost. Report an item, browse
+          community discoveries and reconnect belongings with their owners.
+        </p>
+
+        <div class="actions">
+          <button id="lostBtn" class="primary-btn" type="button">
+            I lost something <span aria-hidden="true">↗</span>
+          </button>
+          <button id="foundBtn" class="outline-btn" type="button">
+            I found something <span aria-hidden="true">＋</span>
+          </button>
+        </div>
+
+        <p class="hero-note">
+          <span aria-hidden="true">✦</span> A little help can make someone's day.
+        </p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-glow"></div>
+
+        <div class="floating-card card-top">
+          <div class="mini-icon purple">⌕</div>
+          <div>
+            <strong>Something missing?</strong>
+            <small>Start your search here</small>
+          </div>
+        </div>
+
+        <div class="visual-center">
+          <div class="visual-ring ring-one"></div>
+          <div class="visual-ring ring-two"></div>
+          <div class="visual-logo">L<span>+</span>F</div>
+          <div class="visual-spark spark-one">✦</div>
+          <div class="visual-spark spark-two">✧</div>
+        </div>
+
+        <div class="floating-card card-bottom">
+          <div class="mini-icon green">✓</div>
+          <div>
+            <strong>Found something?</strong>
+            <small>Help reunite it with its owner</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD -->
+    <section class="board" id="board">
+
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">THE COMMUNITY BOARD</p>
+          <h2>Explore listings<span>.</span></h2>
+          <p class="section-description">
+            Browse recent lost and found items around your community.
+          </p>
+        </div>
+
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <label class="sr-only" for="search">Search listings</label>
+          <input id="search" placeholder="Search for an item..." autocomplete="off">
+          <kbd>SEARCH</kbd>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Board statistics">
+        <div class="stat"><strong id="statActive">0</strong><span>Active listings</span></div>
+        <div class="stat lost"><strong id="statLost">0</strong><span>Lost items</span></div>
+        <div class="stat found"><strong id="statFound">0</strong><span>Found items</span></div>
+        <div class="stat"><strong id="statReturned">0</strong><span>Returned</span></div>
+      </div>
+
+      <div class="board-toolbar">
+        <div class="filters" role="group" aria-label="Filter by type">
+          <button class="filter active" data-filter="All" type="button" aria-pressed="true">Everything</button>
+          <button class="filter" data-filter="Lost" type="button" aria-pressed="false">Lost items</button>
+          <button class="filter" data-filter="Found" type="button" aria-pressed="false">Found items</button>
+        </div>
+
+        <div class="tools">
+          <label class="sr-only" for="sortSelect">Sort listings</label>
+          <select id="sortSelect" class="category-select">
+            <option value="newest">Newest posted</option>
+            <option value="oldest">Oldest posted</option>
+            <option value="item-date">Latest item date</option>
+          </select>
+
+          <label class="sr-only" for="categoryFilter">Category</label>
+          <select id="categoryFilter" class="category-select">
+            <option value="All">All categories</option>
+            <option>Electronics</option>
+            <option>Stationery</option>
+            <option>Water Bottles</option>
+            <option>Clothing</option>
+            <option>Accessories</option>
+            <option>Keys</option>
+            <option>Other</option>
+          </select>
+
+          <button id="savedOnly" class="chip" type="button" aria-pressed="false">★ Saved</button>
+          <button id="resetFilters" class="chip ghost" type="button">Reset</button>
+        </div>
+      </div>
+
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+
+      <div id="listingGrid" class="listing-grid">
+        <div class="loading-state">
+          <div class="loader" aria-hidden="true"></div>
+          <p>Finding community listings...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="bottom-cta">
+      <div>
+        <p class="eyebrow">BE PART OF THE SOLUTION</p>
+        <h2>Found something?<br>Make someone's day.</h2>
+      </div>
+      <button class="primary-btn" id="foundBtnBottom" type="button">
+        Report a found item <span aria-hidden="true">↗</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- POST / EDIT MODAL -->
+  <div id="postModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+    <div class="modal-card form-card">
+      <button class="close" id="closePost" type="button" aria-label="Close">×</button>
+
+      <p class="eyebrow">COMMUNITY LISTING</p>
+      <h2 id="postTitle">Post an item</h2>
+      <p class="modal-description">
+        Share a few details so the right person can find it.
+      </p>
+
+      <form id="postForm">
+        <div class="segmented" role="radiogroup" aria-label="Listing type">
+          <button type="button" role="radio" aria-checked="true" class="active" data-form-type="Lost">I lost something</button>
+          <button type="button" role="radio" aria-checked="false" data-form-type="Found">I found something</button>
+        </div>
+
+        <label for="itemName">Item name</label>
+        <input id="itemName" required maxlength="80" placeholder="Blue water bottle">
+
+        <div class="form-row">
+          <div>
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Choose category</option>
+              <option>Electronics</option>
+              <option>Stationery</option>
+              <option>Water Bottles</option>
+              <option>Clothing</option>
+              <option>Accessories</option>
+              <option>Keys</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">When?</label>
+            <input id="date" type="date" required>
+          </div>
+        </div>
+
+        <label for="location">Where?</label>
+        <input id="location" required maxlength="120" placeholder="Library, classroom...">
+
+        <label for="description">Description</label>
+        <textarea id="description" required maxlength="500" placeholder="Describe the item..."></textarea>
+        <div class="counter" id="descCount" aria-live="polite">0 / 500</div>
+
+        <label for="photo">Photo <span class="optional">(optional, up to 5 MB)</span></label>
+        <input id="photo" type="file" accept="image/*" class="file-input">
+        <div class="photo-preview" id="photoPreviewWrap" hidden>
+          <img id="photoPreview" alt="Selected photo preview">
+        </div>
+
+        <button id="publishBtn" type="submit" class="primary-btn full-btn">
+          Publish listing <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MESSAGES MODAL -->
+  <div id="messageModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+    <div class="modal-card message-card">
+
+      <header class="messenger-topbar">
+        <div>
+          <span class="messenger-label">YOUR MESSAGES</span>
+          <h2 id="messageTitle">Inbox</h2>
+        </div>
+        <button class="close" id="closeMessages" type="button" aria-label="Close">×</button>
+      </header>
+
+      <div id="conversationList" class="conversation-list"></div>
+
+      <section id="chatArea" hidden>
+        <div class="chat-header">
+          <button class="chat-back" id="backInbox" type="button" aria-label="Back to inbox">←</button>
+          <div class="chat-avatar" id="chatAvatar">U</div>
+          <div class="chat-header-info">
+            <strong id="chatPersonName">Community member</strong>
+            <span id="chatItemName">Regarding an item</span>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <form id="messageForm" class="chat-composer">
+          <label class="attach-btn" for="chatPhoto" title="Send a photo" aria-label="Send a photo">📎</label>
+          <input id="chatPhoto" type="file" accept="image/*" hidden>
+
+          <div class="chat-input-wrap">
+            <div id="chatPreview" class="chat-preview" hidden>
+              <img id="chatPreviewImg" alt="Photo to send">
+              <button type="button" id="chatPreviewClear" aria-label="Remove photo">×</button>
+            </div>
+            <label class="sr-only" for="messageInput">Message</label>
+            <input id="messageInput" maxlength="1000" placeholder="Write a message..." autocomplete="off">
+          </div>
+
+          <button type="submit" aria-label="Send message">Send ↑</button>
+        </form>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>
+    <a class="brand footer-brand" href="#">
+      <span class="brand-icon">L<span>+</span>F</span>
+      <span>lost<span class="brand-accent">&amp;</span>found<span class="brand-dot">.</span></span>
+    </a>
+    <p>Bringing belongings back home.</p>
+    <span>Made for the community. © 2026</span>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
